@@ -2,7 +2,7 @@
 
 An unofficial, non-commercial avatar-modding project for **SimplePlanes 2**. It began by visually replacing the default Chad pilot with **Carlotta** from *Wuthering Waves*, while retaining the game's native animation and control systems. Development has since expanded into an **experimental runtime loader for compatible VRM avatars**.
 
-> **Development status — November 13, 2026:** Latest internal source patch: **v86.19-AH** (Windows build and in-game performance results pending). Latest performance optimization supported by user game logs: **v86.19-AG**. Internal versions are **not public releases**.
+> **Development status - November 30, 2026:** Latest internally tested patch: **Fix23-L** (VRM 0.x/1.0 and VRMA testing across multiple models). The 244 avatar still exhibits periodic garment position jumps; Fix23-M is planned for read-only discontinuity attribution. Internal patches are **not public releases**.
 >
 > **Repository scope:** Project overview, demonstrations, and engineering documentation. This repository does **not** distribute game binaries, VRM character models, or the experimental C# source.
 
@@ -17,11 +17,12 @@ The original **Carlotta-specific replacement** remains a separate reference impl
 | Area | Implemented or observed behavior | Qualification |
 |---|---|---|
 | Runtime VRM import | Load compatible `.vrm` files using UniVRM and transfer native Humanoid poses | Limited model coverage; experimental overlay |
+| VRMA playback | Multiple tested VRMA clips play on multiple imported VRMs | Bone-direction and cross-model regression testing continues |
 | Scene and animation integration | Tested Main Menu, Build/Designer, Fly/Terrain, and on-foot states | Rig rebinding and seat offsets remain model/scene dependent |
 | Aircraft cockpit IK | Adaptive arm targeting with reach-first torso adjustments | Proxy targets, not verified physical contact |
 | Vehicle steering-wheel IK | Separate two-hand IK and live avatar scaling in 0.1× steps | Proportions affect reach and clearance |
 | Expressions and gaze | ExpressionKey mapping, F6 expression cycling, blinking, seated Chase-camera eye tracking | Requires corresponding avatar capabilities |
-| Secondary motion | Metadata-driven SpringBone processing; vehicle-local clothing drape when seated | No full body/seat/cloth mesh collision solver |
+| Secondary motion | Metadata-driven SpringBone processing, 512+8 link budget, and vehicle-local seated drape | Some models show slow recovery or garment discontinuities; no mesh-to-mesh collision solver |
 | Rendering | Runtime URP MToon10 shader bundle and VRM material mapping | Complete VRM0 material fidelity and outlines are not yet guaranteed |
 | Performance | Frame-time/GC/module profiling and reduced redundant aircraft-control searches | AH memory-allocation optimization is pending validation |
 
@@ -61,6 +62,7 @@ Custom idle and gesture tracks are layered with hair and clothing motion.
 
 ## Documentation
 
+- [Current Development Status and Roadmap](docs/PROJECT_STATUS_AND_ROADMAP_2026-11-29.md) - Fix23-A-L test evidence, unresolved issues, and prioritized next steps.
 - [Development History](docs/DEVELOPMENT_HISTORY.md) — architecture, investigations, test measurements, regressions, and unresolved issues.
 - [Changelog](docs/CHANGELOG.md) — short, version-by-version summary of changes and validation status.
 

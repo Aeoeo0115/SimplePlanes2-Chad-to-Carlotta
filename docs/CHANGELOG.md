@@ -1,10 +1,22 @@
 # Development Changelog
 
-> Last updated: **November 13, 2026 (KST)**. This covers **internal engineering builds**, not public releases.
+> Last updated: **November 30, 2026 (KST)**. This covers **internal engineering builds**, not public releases.
 >
 > **Tested:** observed in user game logs and/or reported visually. **Experimental:** limited or partial verification. **Pending:** source/package prepared but no Windows build and in-game result provided yet.
 
 For implementation background, numeric evidence, and known limitations, see the [Development History](DEVELOPMENT_HISTORY.md). This file intentionally records **changes and status only**; detailed investigations belong in the history.
+
+## Fix23-A-L - Runtime VRM/VRMA compatibility (Tested / Experimental)
+
+- **Fix23-A-C:** expanded imported-avatar hand and finger mapping; anatomical curl-direction correction was visually confirmed on the 987 test avatar and retained compatibility with a previously working avatar.
+- **Fix23-D-E:** added inspect-first elbow/knee direction diagnostics and captured pristine rest poses before runtime animation; multiple VRM/VRMA combinations subsequently played successfully in local tests.
+- **Fix23-F-G:** added skin-weight and geometric detection of eligible upper-torso spring motion, including special handling for VRM 1.0 single-joint springs. Coverage depends on the model's actual data.
+- **Fix23-H-I:** expanded spring angular range, then restricted smoothing to frame gaps/transitions after continuous interpolation caused excessively long return tails.
+- **Fix23-J:** increased the imported spring-link budget to 512 plus eight reserved extra chest links.
+- **Fix23-K:** experimented with anatomical collision proxies and stronger return; model-dependent flicker/position regressions were observed.
+- **Fix23-L (latest tested):** forced K's two experiments off, rejected infeasible metadata-collider corrections, and added sampled spring angular-continuity diagnostics. Installation and in-game logs were verified, but 244 clothing position jumps remain unresolved.
+
+See [Current Development Status and Roadmap](PROJECT_STATUS_AND_ROADMAP_2026-11-29.md) for measurements, caveats, and the planned diagnostic-first Fix23-M.
 
 ## v86.19-AH — Seating Detector Allocation Reduction (Pending)
 
