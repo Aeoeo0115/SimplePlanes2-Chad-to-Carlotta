@@ -4,7 +4,7 @@
 
 ![Four avatars on the runway](media/v0.2.0/SP2_VRM_Lineup.png)
 
-[Releases](https://github.com/Aeoeo0115/SimplePlanes2-Chad-to-Carlotta/releases) · [Gameplay](#gameplay) · [Install](#installation) · [Import](#choose-your-pilot) · [VRMA](#vrma-motions) · [Help](#support) · [Development](docs/DEVELOPMENT_HISTORY.md)
+[Releases](https://github.com/Aeoeo0115/SimplePlanes2-Chad-to-Carlotta/releases) · [Gameplay](#gameplay) · [Install](#installation) · [Import](#choose-your-pilot) · [Scale](#avatar-scale) · [VRMA](#vrma-motions) · [Help](#support) · [Development](docs/DEVELOPMENT_HISTORY.md)
 
 The [first preview](https://www.simpleplanes.com/Forums/View/2310490/Chad-Replacement) put Carlotta in the pilot’s seat. Now you can choose a compatible humanoid VRM in the lobby and take that same character from the hangar to the cockpit. The mod maps Chad’s animations to the model you choose.
 
@@ -55,6 +55,21 @@ Click **Import a VRM avatar** at the top right of the lobby. Open your `.vrm` fi
 ![Lobby import icon, file picker and imported avatar](media/v0.2.0/SP2_VRM_Import_Guide.png)
 
 *If the eyes look black, try turning off Ambient Occlusion (AO) in the game’s graphics settings.*
+
+## Avatar scale
+
+If your pilot sits too high or looks too small, adjust the avatar after it loads. Hold **Ctrl + Alt** and tap one of the keys below.
+
+| Key | Action |
+| --- | --- |
+| **Page Up** | Increase the scale by 0.1× |
+| **Page Down** | Decrease the scale by 0.1× |
+| **Home** | Return to 1.0× |
+| **End** | Save the current scale for future imports |
+
+The v0.2.0 preset starts at **0.9×** and allows **0.7× to 1.6×**. For example, press **Ctrl + Alt + Page Up** once to go from 0.9× to 1.0×.
+
+Check the seat, feet and hand placement after resizing. The mod recalculates the fit as you adjust. Changes are temporary until you save. **The saved scale applies to all subsequent imports**, including other avatars. The original `.vrm` file stays unchanged.
 
 ## VRMA motions
 

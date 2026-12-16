@@ -22,6 +22,8 @@ The lobby picker replaced the need to edit a model filename in a development con
 
 ## Seating and IK
 
+The first scale estimate used renderer bounds, which change as a character sits or stands. Locking the reference size stopped pose changes from redefining the avatar’s height. [Live scaling](../README.md#avatar-scale) applies a multiplier to that reference. Each adjustment refreshes the seat, foot alignment and arm-reach targets. Saving updates the shared `InitialFactor` setting for the next import.
+
 ![Cockpit tracking and controls](../media/v0.2.0/Cockpit.gif)
 
 | Problem | Change | Remaining limit |

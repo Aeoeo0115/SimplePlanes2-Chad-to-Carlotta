@@ -9,6 +9,7 @@
 | Avatar import | Select a compatible VRM 0.x or 1.0 model in the lobby each session. |
 | Animation | Reuse the game’s movement states and map blinking and gaze to supported rigs. |
 | VRMA | Press F9 to play or advance through up to seven optional motions. |
+| [Avatar scale](../README.md#avatar-scale) | Resize in 0.1× steps and optionally save a shared starting scale. |
 | Seating and IK | Refit the seat and limbs for different proportions. Calibrate finger curl and steering-wheel grips. |
 | Vehicle motion | Add fore-aft and lateral reactions with extra movement on supported secondary bones. |
 | Hair and clothing | Separate seated drape from on-foot spring motion. |
