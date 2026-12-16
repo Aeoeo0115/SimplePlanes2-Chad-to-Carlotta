@@ -1,71 +1,106 @@
-# SimplePlanes 2 — Carlotta Avatar Replacement / Experimental VRM Loader
+<h1 align="center">Chad Replacement for SimplePlanes 2</h1>
+<p align="center">Fly, drive and explore with your own VRM avatar.</p>
+<p align="center"><strong>Windows x64</strong> &nbsp; · &nbsp; v0.2.0 test build &nbsp; · &nbsp; VRM 0.x / 1.0 &nbsp; · &nbsp; VRMA</p>
 
-An unofficial, non-commercial avatar-modding project for **SimplePlanes 2**. It began by visually replacing the default Chad pilot with **Carlotta** from *Wuthering Waves*, while retaining the game's native animation and control systems. Development has since expanded into an **experimental runtime loader for compatible VRM avatars**.
+![Four avatars on the runway](media/v0.2.0/SP2_VRM_Lineup.png)
 
-> **Development status - November 30, 2026:** Latest internally tested patch: **Fix23-L** (VRM 0.x/1.0 and VRMA testing across multiple models). The 244 avatar still exhibits periodic garment position jumps; Fix23-M is planned for read-only discontinuity attribution. Internal patches are **not public releases**.
->
-> **Repository scope:** Project overview, demonstrations, and engineering documentation. This repository does **not** distribute game binaries, VRM character models, or the experimental C# source.
+[Releases](https://github.com/Aeoeo0115/SimplePlanes2-Chad-to-Carlotta/releases) · [Gameplay](#gameplay) · [Install](#installation) · [Import](#choose-your-pilot) · [VRMA](#vrma-motions) · [Help](#support) · [Development](docs/DEVELOPMENT_HISTORY.md)
 
-## Project Goal
+The [first preview](https://www.simpleplanes.com/Forums/View/2310490/Chad-Replacement) put Carlotta in the pilot’s seat. Now you can choose a compatible humanoid VRM in the lobby and take that same character from the hangar to the cockpit. The mod maps Chad’s animations to the model you choose.
 
-The long-term goal is to let players supply a compatible `.vrm` avatar without preparing a character-specific Unity AssetBundle. The runtime loader uses UniVRM for import and adapts the game's existing Humanoid animation, scene binding, scale, seating, hand placement, expressions, gaze, and secondary motion.
+## Gameplay
 
-The original **Carlotta-specific replacement** remains a separate reference implementation. The **runtime VRM path** has been demonstrated with more than one VRM file, but it is not a finished plug-and-play solution: results depend on the model's Humanoid rig, material setup, expressions, SpringBone metadata, and proportions. The test overlay currently has an approximately **120-second experimental duration** rather than production-grade persistent replacement.
+| Aircraft | Ground vehicles |
+| :---: | :---: |
+| ![Pilot from three angles](media/v0.2.0/SP2_VRM_Cockpit.png) | ![Driver from three angles](media/v0.2.0/SP2_VRM_Driving.png) |
 
-## Current Capabilities
+### In the cockpit
 
-| Area | Implemented or observed behavior | Qualification |
-|---|---|---|
-| Runtime VRM import | Load compatible `.vrm` files using UniVRM and transfer native Humanoid poses | Limited model coverage; experimental overlay |
-| VRMA playback | Multiple tested VRMA clips play on multiple imported VRMs | Bone-direction and cross-model regression testing continues |
-| Scene and animation integration | Tested Main Menu, Build/Designer, Fly/Terrain, and on-foot states | Rig rebinding and seat offsets remain model/scene dependent |
-| Aircraft cockpit IK | Adaptive arm targeting with reach-first torso adjustments | Proxy targets, not verified physical contact |
-| Vehicle steering-wheel IK | Separate two-hand IK and live avatar scaling in 0.1× steps | Proportions affect reach and clearance |
-| Expressions and gaze | ExpressionKey mapping, F6 expression cycling, blinking, seated Chase-camera eye tracking | Requires corresponding avatar capabilities |
-| Secondary motion | Metadata-driven SpringBone processing, 512+8 link budget, and vehicle-local seated drape | Some models show slow recovery or garment discontinuities; no mesh-to-mesh collision solver |
-| Rendering | Runtime URP MToon10 shader bundle and VRM material mapping | Complete VRM0 material fidelity and outlines are not yet guaranteed |
-| Performance | Frame-time/GC/module profiling and reduced redundant aircraft-control searches | AH memory-allocation optimization is pending validation |
+Seat fitting accounts for body proportions. Inverse kinematics (IK) adjusts arm reach and hand placement as the controls move. In supported camera views, the eyes and head follow the camera.
 
-## Gameplay Demonstrations
+![Head tracking on the left and control movement on the right](media/v0.2.0/Cockpit.gif)
 
-The following captures document the **original Carlotta-based path**. They are not claims that every external VRM reproduces these visuals exactly.
+### Behind the wheel
 
-### Sight Tracking
+Watch the driver shift back under acceleration and lean forward when braking. Steering uses separate targets for each hand. Hair and clothing respond to movement on models with suitable spring bones.
 
-The pilot adjusts eye and head direction in appropriate cockpit camera modes. Eye movement is kept subtle, while larger changes are handled primarily by head rotation.
+![Driver reactions seen from the side and through the windshield](media/v0.2.0/Driving.gif)
 
-<img width="400" height="300" alt="Carlotta cockpit sight tracking" src="https://github.com/user-attachments/assets/ba7407e6-5d76-482e-8b2e-3e9b9ff29248" />
+### On foot, in the water and in free fall
 
-### Cockpit Controls
+The avatar follows the game’s movement states. The same rig handles running, swimming and falling.
 
-Native control animation is retargeted to the replacement avatar, with additional seating and hand IK corrections where necessary.
+![Running, swimming and falling side by side](media/v0.2.0/Movement.gif)
 
-<img width="400" height="302" alt="Carlotta cockpit controls" src="https://github.com/user-attachments/assets/0ce42992-84e2-48a7-a9e5-bcaa7d4d2fb1" />
+*The three gameplay clips above show the original Carlotta build. The lineup and vehicle montages are AI-edited promotional images.*
 
-### G-Force Reactions
+## Installation
 
-The avatar responds visually to changes in aircraft motion. This is a procedural visual reaction, not a calibrated measurement of physical g-load.
+Look for **SP2_VRM_v0.2.0.zip** under [Releases](https://github.com/Aeoeo0115/SimplePlanes2-Chad-to-Carlotta/releases). If that asset is missing, the test build is not available for public download yet. GitHub’s source archives contain the project documentation and media.
 
-<img width="400" alt="G-force reaction example 1" src="https://github.com/user-attachments/assets/44616d6e-659a-457a-a37b-2a822a931c7e" /> <img width="400" alt="G-force reaction example 2" src="https://github.com/user-attachments/assets/81058743-a0de-4b2c-adcd-1a7cf565ef84" />
+1. Close SimplePlanes 2. Extract the entire installer ZIP outside the game folder. Keep `Data` beside both launchers.
+2. Follow the instructions for your setup below.
+3. Launch through Steam after a direct install. For a separate copy, use `Manage.bat` → **6**.
 
-### On-Foot Animations
+| Your setup | What to do |
+| --- | --- |
+| Unmodified game | Run `Install.bat`. It sets up BepInEx for you. |
+| BepInEx or an older Carlotta mod | Run `Manage.bat` → **1** to scan. If the scan is clear, run `Install.bat`. |
+| Installation blocked | Choose **5** in `Manage.bat` to create a separate game copy. It needs extra disk space and may share saves and settings. |
 
-The character inherits walking, swimming, and falling states from the game, with optional procedural secondary motion.
+### Choose your pilot
 
-<img width="300" alt="Walking" src="https://github.com/user-attachments/assets/b7c755d1-2bcd-44fe-9199-1e446ad1175f" /> <img width="300" alt="Swimming" src="https://github.com/user-attachments/assets/095b5539-3687-466e-98e3-2b7da45ac887" /> <img width="300" alt="Diving" src="https://github.com/user-attachments/assets/ecddde16-6ea9-40ad-ab6d-c520a537498d" />
+Click **Import a VRM avatar** at the top right of the lobby. Open your `.vrm` file, wait for the avatar to appear, then choose **Build** or **Fly**. Repeat the import each time you launch the game.
 
-### Lobby Idle Animations
+![Lobby import icon, file picker and imported avatar](media/v0.2.0/SP2_VRM_Import_Guide.png)
 
-Custom idle and gesture tracks are layered with hair and clothing motion.
+*If the eyes look black, try turning off Ambient Occlusion (AO) in the game’s graphics settings.*
 
-<img width="400" height="225" alt="Lobby idle" src="https://github.com/user-attachments/assets/b79fd936-8dc3-4f69-b677-89133b79719e" /> <img width="400" alt="Idle wave" src="https://github.com/user-attachments/assets/fe6c645c-9132-4dea-9f16-9dbb19ba12d0" />
+## VRMA motions
 
-## Documentation
+A **.vrm** file is your avatar. A **.vrma** file adds an optional animation.
 
-- [Current Development Status and Roadmap](docs/PROJECT_STATUS_AND_ROADMAP_2026-11-29.md) - Fix23-A-L test evidence, unresolved issues, and prioritized next steps.
-- [Development History](docs/DEVELOPMENT_HISTORY.md) — architecture, investigations, test measurements, regressions, and unresolved issues.
-- [Changelog](docs/CHANGELOG.md) — short, version-by-version summary of changes and validation status.
+1. Close the game. Open `Manage.bat` → **9**. If prompted, choose **Y** for the local copy or **N** for the original game.
+2. Place one to seven motions in `BepInEx\plugins\SP2VRM\Motions`. Name them `VRMA_01.vrma` through `VRMA_07.vrma`. Empty slots are skipped.
+3. Launch the game, import your avatar and enter **Fly**. Stand still on the ground outside the vehicle and press **F9**.
 
-## Limitations and Attribution
+![A custom motion performed on the runway](media/v0.2.0/VRMA_Forum.gif)
 
-This is an experimental project, not a universal compatibility guarantee or an official release of the game, its characters, or their assets. It is **not affiliated with Jundroo or Kuro Games**. Third-party character models, textures, animations, and proprietary game files are not redistributed here without the necessary permissions.
+**F9 plays one motion.** Press it again during playback to skip ahead. If you let the motion finish, the avatar returns to idle. Your next press starts the next available motion.
+
+## Support
+
+Fit varies with limb length, rigging and vehicle geometry. Hands may miss a grip, clothing can clip through a seat, and complex spring setups can affect frame time.
+
+<details>
+<summary>Check, repair or remove the mod</summary>
+
+Open <code>Manage.bat</code> and choose the option for the installation you use.
+
+| Action | Original game | Local copy |
+| --- | --- | --- |
+| Check and report | 2 | 7 |
+| Repair missing files | 3 | — |
+| Remove the mod | 4 | 8 |
+
+Option 8 removes the mod from the copy. Keep the installer folder so the launcher can find your local copy.
+
+</details>
+
+When reporting a problem, include the model, vehicle, game mode, steps to reproduce and whether you used Steam or the local copy. Share a screenshot or relevant lines from `BepInEx\LogOutput.log` after removing personal paths.
+
+## Development
+
+[Version highlights](docs/CHANGELOG.md) cover the move from the Carlotta prototype to the VRM loader. For a closer look, pick a topic below.
+
+| Area | What changed |
+| --- | --- |
+| [Animation](docs/DEVELOPMENT_HISTORY.md#animation-and-vrma) | Native movement, expressions, gaze and manual VRMA playback |
+| [Seating and IK](docs/DEVELOPMENT_HISTORY.md#seating-and-ik) | Seat alignment, arm reach, finger curl and steering grips |
+| [Physics](docs/DEVELOPMENT_HISTORY.md#vehicle-reactions-and-spring-physics) | Acceleration, braking, hair and clothing in moving vehicles |
+| [Rendering](docs/DEVELOPMENT_HISTORY.md#eyes-and-materials) | MToon materials, eye textures and transparency |
+| [Performance](docs/DEVELOPMENT_HISTORY.md#performance) | Control searches, renderer queries and collider caching |
+
+---
+
+Unofficial, non-commercial fan project. Unaffiliated with Jundroo or Kuro Games. Models and motions are supplied by the player. Please respect each creator’s terms.
