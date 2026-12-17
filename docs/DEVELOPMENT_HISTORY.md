@@ -64,6 +64,8 @@ Later work reduced repeated renderer queries and reused spring collider data. Th
 
 ## Installation and recovery
 
-The installer separates a clean setup from an existing BepInEx installation. It checks for incompatible loader files and duplicate plugins before making changes. A separate local copy offers a fallback when an older mod conflicts.
+The v0.2.0 installer offered a separate copy for mod conflicts. An interrupted copy could leave players with game data and no executable.
 
-The management menu also opens the motions folder and checks installed files. See the [installation guide](../README.md#installation) for the player-facing steps.
+In v0.3.0, a single plugin carries the VRM dependencies, MToon bundle, interface assets and Windows picker. The clean-game ZIP also supplies BepInEx. The picker runs outside Unity and no longer needs PowerShell.
+
+At startup, the plugin creates missing files in versioned folders and keeps existing settings and motions. It reports conflicting files instead of replacing them. See [Installation](../README.md#installation) and [Support](../README.md#support).

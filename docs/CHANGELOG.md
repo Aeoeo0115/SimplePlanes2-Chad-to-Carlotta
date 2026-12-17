@@ -2,6 +2,14 @@
 
 [Overview](../README.md) · [Development by feature](DEVELOPMENT_HISTORY.md) · [Published builds](https://github.com/Aeoeo0115/SimplePlanes2-Chad-to-Carlotta/releases)
 
+## v0.3.0 · Simplified installation · Pre-release
+
+- Install one DLL with BepInEx 5 x64 or extract the complete ZIP into a clean game.
+- Create the runtime, picker, default configuration and motions folder on first launch.
+- Open the Windows file picker in a separate process without PowerShell.
+- Preserve existing settings and motions. Restore missing packaged files at startup.
+- Move the old `SP2ChadProbe.dll` outside BepInEx before upgrading.
+
 ## v0.2.0 · VRM loader · Test build
 
 | Area | What changed |

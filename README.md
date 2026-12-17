@@ -1,6 +1,6 @@
 <h1 align="center">Chad Replacement for SimplePlanes 2</h1>
 <p align="center">Fly, drive and explore with your own VRM avatar.</p>
-<p align="center"><strong>Windows x64</strong> &nbsp; · &nbsp; v0.2.0 test build &nbsp; · &nbsp; VRM 0.x / 1.0 &nbsp; · &nbsp; VRMA</p>
+<p align="center"><strong>Windows x64</strong> &nbsp; · &nbsp; v0.3.0 test build &nbsp; · &nbsp; VRM 0.x / 1.0 &nbsp; · &nbsp; VRMA</p>
 
 ![Four avatars on the runway](media/v0.2.0/SP2_VRM_Lineup.png)
 
@@ -36,17 +36,28 @@ The avatar follows the game’s movement states. The same rig handles running, s
 
 ## Installation
 
-Look for **SP2_VRM_v0.2.0.zip** under [Releases](https://github.com/Aeoeo0115/SimplePlanes2-Chad-to-Carlotta/releases). If that asset is missing, the test build is not available for public download yet. GitHub’s source archives contain the project documentation and media.
+Open [GitHub Releases](https://github.com/Aeoeo0115/SimplePlanes2-Chad-to-Carlotta/releases), find **v0.3.0** and expand **Assets**. Choose **one** download for Windows x64. Skip the source code archives.
 
-1. Close SimplePlanes 2. Extract the entire installer ZIP outside the game folder. Keep `Data` beside both launchers.
-2. Follow the instructions for your setup below.
-3. Launch through Steam after a direct install. For a separate copy, use `Manage.bat` → **6**.
+- **No BepInEx installed** — `SP2VRM_v0.3.0_Vanilla_Test.zip` includes BepInEx 5.4.23.6.
+- **Already using BepInEx 5 x64** — `SP2VRM.dll` is all you need.
 
-| Your setup | What to do |
-| --- | --- |
-| Unmodified game | Run `Install.bat`. It sets up BepInEx for you. |
-| BepInEx or an older Carlotta mod | Run `Manage.bat` → **1** to scan. If the scan is clear, run `Install.bat`. |
-| Installation blocked | Choose **5** in `Manage.bat` to create a separate game copy. It needs extra disk space and may share saves and settings. |
+This is a test build. In-game verification on Windows is still pending. Bring your own VRM models and optional VRMA animations.
+
+Close SimplePlanes 2. In Steam, right-click the game and choose **Manage → Browse local files**. Find the folder containing `SimplePlanes 2.exe`.
+
+### Clean game
+
+Extract the contents of `SP2VRM_v0.3.0_Vanilla_Test.zip` directly into that folder. You should see `winhttp.dll` and the `BepInEx` folder beside `SimplePlanes 2.exe`. If Windows asks to replace existing loader files, stop and check your current setup.
+
+### Existing BepInEx 5 x64
+
+Copy `SP2VRM.dll` into `BepInEx\plugins`. Leave your existing loader in place.
+
+**Upgrading from v0.2.0 or Carlotta?** Move any old `SP2ChadProbe.dll` out of the BepInEx folder first. Keep your settings and motions. If you used the old copy option, install in the game folder you actually launch. A folder containing only game data is incomplete.
+
+### First launch
+
+Start the original game through Steam. If you installed into a separate copy, run that copy’s `SimplePlanes 2.exe` directly. The plugin sets up its runtime, Windows file picker, default settings and motions folder automatically. You can skip the old installer and copy menu.
 
 ### Choose your pilot
 
@@ -67,7 +78,7 @@ If your pilot sits too high or looks too small, adjust the avatar after it loads
 | **Home** | Return to 1.0× |
 | **End** | Save the current scale for future imports |
 
-The v0.2.0 preset starts at **0.9×** and allows **0.7× to 1.6×**. For example, press **Ctrl + Alt + Page Up** once to go from 0.9× to 1.0×.
+The default preset starts at **0.9×** and allows **0.7× to 1.6×**. For example, press **Ctrl + Alt + Page Up** once to go from 0.9× to 1.0×.
 
 Check the seat, feet and hand placement after resizing. The mod recalculates the fit as you adjust. Changes are temporary until you save. **The saved scale applies to all subsequent imports**, including other avatars. The original `.vrm` file stays unchanged.
 
@@ -75,7 +86,7 @@ Check the seat, feet and hand placement after resizing. The mod recalculates the
 
 A **.vrm** file is your avatar. A **.vrma** file adds an optional animation.
 
-1. Close the game. Open `Manage.bat` → **9**. If prompted, choose **Y** for the local copy or **N** for the original game.
+1. Launch the game once to create the motions folder, then close it.
 2. Place one to seven motions in `BepInEx\plugins\SP2VRM\Motions`. Name them `VRMA_01.vrma` through `VRMA_07.vrma`. Empty slots are skipped.
 3. Launch the game, import your avatar and enter **Fly**. Stand still on the ground outside the vehicle and press **F9**.
 
@@ -87,20 +98,10 @@ A **.vrm** file is your avatar. A **.vrma** file adds an optional animation.
 
 Fit varies with limb length, rigging and vehicle geometry. Hands may miss a grip, clothing can clip through a seat, and complex spring setups can affect frame time.
 
-<details>
-<summary>Check, repair or remove the mod</summary>
-
-Open <code>Manage.bat</code> and choose the option for the installation you use.
-
-| Action | Original game | Local copy |
-| --- | --- | --- |
-| Check and report | 2 | 7 |
-| Repair missing files | 3 | — |
-| Remove the mod | 4 | 8 |
-
-Option 8 removes the mod from the copy. Keep the installer folder so the launcher can find your local copy.
-
-</details>
+- **Missing import button?** Check that `BepInEx\plugins\SP2VRM.dll` is in the game folder you launched. Look for `SP2 VRM` in `BepInEx\LogOutput.log`.
+- **File picker won’t open?** Check for `BepInEx\plugins\SP2VRM\0.3.0\SP2VRMPicker.exe` and include any log error in your report.
+- **Missing runtime files?** Restart the game to recreate missing files. If the log reports a conflict, back up the named file before moving it aside.
+- **Disable the mod** by closing the game and moving `SP2VRM.dll` outside BepInEx. Keep the loader if other mods use it.
 
 When reporting a problem, include the model, vehicle, game mode, steps to reproduce and whether you used Steam or the local copy. Share a screenshot or relevant lines from `BepInEx\LogOutput.log` after removing personal paths.
 
