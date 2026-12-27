@@ -8,6 +8,20 @@
 
 The [first preview](https://www.simpleplanes.com/Forums/View/2310490/Chad-Replacement) put Carlotta in the pilot’s seat. Now you can choose a compatible humanoid VRM in the lobby and take that same character from the hangar to the cockpit. The mod maps Chad’s animations to the model you choose.
 
+## UI preview - v0.4.0 Test 11
+
+[Download the Test 11 patch](https://github.com/Aeoeo0115/SimplePlanes2-Chad-to-Carlotta/raw/main/patches/SP2VRM_v0.4.0_Test11.zip) | [Base installation](#installation)
+
+**Requires an existing installation.** New users should install v0.3.0 first. Close the game, extract the patch outside BepInEx and run `1_Install.bat`. Keep the backup for `3_Restore.bat`. The guide below covers v0.3.0.
+
+- **Lobby and Fly** - Open VRM Settings, browse or select an avatar and click Apply. In Fly, look below Submit Bug Report.
+- **Layout** - Expand or collapse VRM, VRMA (Fly only) and Folders in the wider panel.
+- **Fit** - Drag Avatar Scale in 0.05 steps. While seated, adjust height and fore/aft by 1 cm per step. Seat offsets save per avatar.
+- **Shortcuts** - Press a combination and release all keys to save. Review game binding warnings before overriding.
+- **VRMA** - Place .vrma files in SP2VRM/Motions. Play on foot with F9 by default. Bind Stop and Pause in Fly.
+
+Experimental build. In-game feedback is welcome. If the native UI fails to load, the older button layout may appear.
+
 ## Gameplay
 
 | Aircraft | Ground vehicles |
